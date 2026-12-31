@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tapeshot</title>
+<link rel="stylesheet" href="tape.css">
+<link rel="stylesheet" href="main.css">
+</head>
+<body>
+<section id="recent" aria-labelledby="title">
+  <header>
+    <h1 class="tape" id="title"><span>Tapeshot</span></h1>
+    <button id="clear" hidden>Clear list</button>
+  </header>
+  <ol id="list"></ol>
+  <div id="empty" hidden>
+    <div id="blank"><div class="tape"><span>Win + Shift + S</span></div></div>
+    <h2>Take a screenshot</h2>
+    <p>A card slides in at the corner of the screen with its new name. Click the name to change it, or drag the picture into a chat.</p>
+  </div>
+</section>
+<form id="side" aria-label="Settings">
+  <label class="row"><span>Name new screenshots</span><input type="checkbox" class="switch" id="enabled"></label>
+  <label class="row"><span>Add the date to names</span><input type="checkbox" class="switch" id="addDate"></label>
+  <label class="row"><span>Start with Windows</span><input type="checkbox" class="switch" id="autostart"></label>
+  <fieldset>
+    <legend>Tape</legend>
+    <div id="tapes"></div>
+  </fieldset>
+  <fieldset>
+    <legend>Card</legend>
+    <div class="pair">
+      <label class="screen"><input type="radio" name="corner" value="left"><i></i>Left</label>
+      <label class="screen right"><input type="radio" name="corner" value="right"><i></i>Right</label>
+    </div>
+    <label class="row"><span>Stays for</span>
+      <select id="seconds"><option value="4">4 seconds</option><option value="7">7 seconds</option><option value="12">12 seconds</option><option value="20">20 seconds</option></select></label>
+  </fieldset>
+  <fieldset>
+    <legend>Folders</legend>
+    <ul id="folders"></ul>
+    <button type="button" id="add">Add a folder</button>
+  </fieldset>
+</form>
+<p id="toast" role="status" hidden></p>
+<script src="main.js"></script>
+</body>
+</html>

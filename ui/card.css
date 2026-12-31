@@ -1,0 +1,30 @@
+html,body{background:transparent;overflow:hidden}
+/* Fixed, because the card is measured while its window is still hidden. */
+body{width:372px}
+#card{position:relative;margin:26px 22px 24px;padding:9px 9px 5px;background:var(--sheet);border-radius:9px;
+  box-shadow:0 0 0 1px light-dark(#0001,#fff2),0 2px 5px #0002,0 12px 26px -8px #0006;opacity:0;transform:translateY(24px)}
+#card.in{opacity:1;transform:none;transition:transform .34s cubic-bezier(.2,.9,.3,1.12),opacity .16s}
+#card.out{opacity:0;transform:translateY(16px);transition:transform .18s ease-in,opacity .18s}
+#print{position:relative;height:156px;border-radius:4px;overflow:hidden;background:var(--desk);display:grid;place-items:center}
+#print::after{content:"";position:absolute;inset:0;border-radius:4px;box-shadow:inset 0 0 0 1px light-dark(#0000001c,#ffffff24);pointer-events:none}
+#pic{max-width:100%;max-height:100%;display:block;cursor:grab}
+#pic.fill{width:100%;height:100%;object-fit:cover;object-position:top}
+#pic:active{cursor:grabbing}
+#label{margin:-21px 6px 4px -17px;position:relative;transform:rotate(-.8deg);transform-origin:0 50%}
+#name{cursor:text}
+#name:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+#card.typing #label{transform:none}
+#card.typing #name{-webkit-user-select:text;user-select:text}
+#name::selection{background:color-mix(in srgb,var(--letter) 32%,transparent);color:var(--letter)}
+#name .todo{visibility:hidden}
+#label.peel{animation:peel .3s ease-in forwards;transform-origin:0 100%}
+@keyframes peel{to{transform:translate(26px,-34px) rotate(-16deg);opacity:0}}
+#note{padding:9px 5px 3px;color:var(--soft);font-size:13px;overflow-wrap:anywhere}
+nav{display:flex;gap:2px;justify-content:space-between}
+nav button{display:flex;align-items:center;gap:6px;height:34px;padding:0 9px;border-radius:6px;font-size:13px;white-space:nowrap}
+nav button:hover{background:var(--hover)}
+svg{flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+nav svg{width:16px;height:16px;color:var(--soft)}
+#close{position:absolute;right:-10px;top:-10px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--sheet);opacity:0}
+#card:hover #close,#close:focus-visible{opacity:1}
+@media(prefers-reduced-motion:reduce){#card.in,#card.out{transition:none}#label.peel{animation-duration:.01s}}

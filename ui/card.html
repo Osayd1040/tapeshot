@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tapeshot card</title>
+<link rel="stylesheet" href="tape.css">
+<link rel="stylesheet" href="card.css">
+</head>
+<body>
+<main id="card" aria-live="polite">
+  <div id="print"><img id="pic" alt="" draggable="true" title="Drag into any app"></div>
+  <button id="close" aria-label="Close"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8"/></svg></button>
+  <div class="tape" id="label"><span id="name" dir="auto" role="textbox" tabindex="0" aria-label="File name" title="Click to change the name" spellcheck="false"></span></div>
+  <p id="note" dir="auto" hidden></p>
+  <nav>
+    <button id="undo"><svg viewBox="0 0 16 16"><path d="M5.5 3L2.5 6l3 3M3 6h6.5a3.5 3.5 0 010 7H6"/></svg><span>Undo</span></button>
+    <button id="other"><svg viewBox="0 0 16 16"><path d="M2.5 5.5h10M10 3l2.5 2.5L10 8M13.5 11h-10M6 8.500L3.500 11 6 13.500"/></svg><span>Other name</span></button>
+    <button id="show"><svg viewBox="0 0 16 16"><path d="M2 12.500v-9h4l1.500 1.800H14v7.200z"/></svg><span>Show in folder</span></button>
+  </nav>
+</main>
+<script src="card.js"></script>
+</body>
+</html>
